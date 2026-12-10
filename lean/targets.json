@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114908-42D3-hanna-a380681-prime-bilateral-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p\\ge 2$ be an integer and let $F(x)\\in\\mathbb{Q}[[x]]$ satisfy $F(0)=1$ and\n\n$$px=\\sum_{n\\in\\mathbb{Z}}(-1)^n x^{pn}\\bigl(F(x)+x^n\\bigr)^{pn}.$$\n\nProve that $F(x)$ has integer coefficients if and only if $p$ is prime.",
+          "title": "Hanna’s Prime Bilateral Integrality Conjecture (OEIS A380681)",
+          "value": "The equation gives a uniform way to generate rational coefficients. The conjecture characterizes the integer parameters for which every coefficient is integral."
+        },
+        "zh": {
+          "statement": "设 $p\\ge 2$ 为整数，$F(x)\\in\\mathbb{Q}[[x]]$ 满足 $F(0)=1$，并且\n\n$$px=\\sum_{n\\in\\mathbb{Z}}(-1)^n x^{pn}\\bigl(F(x)+x^n\\bigr)^{pn}.$$\n\n证明 $F(x)$ 的系数全为整数当且仅当 $p$ 是素数。",
+          "title": "Hanna 的双边生成函数整系数猜想（OEIS A380681）",
+          "value": "这个方程统一地生成有理系数。猜想刻画了哪些整数参数使所得级数的每个系数都是整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A380681, COMMENTS, the paragraph beginning “Conjecture: if F(x) satisfies p*x”. The AUTHOR field credits Paul D. Hanna and dates the entry 30 January 2025.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring resolved the conjecture for natural p ≥ 2 in issue #18831. The fixed Lean theorem proves the equivalence for every normalized rational solution and also proves existence for each such parameter.",
+        "revision": "565a3281f0919ae56af91799e2ac2411f69c1116",
+        "sha256": "780daf250df566ee20cde0571d58c5678592bb5ebb218145aecc1b0f12bfb31e"
+      },
+      "state": "preparing",
+      "target_digest": "4339ce9208da92d5dc5aaae70886ea0cce9bc09c4008d41a3101d4a1615013f1"
+    }
+  }
 }
