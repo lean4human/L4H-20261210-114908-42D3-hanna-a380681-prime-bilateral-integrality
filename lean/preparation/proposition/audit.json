@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes p = 2, the displayed OEIS instance. Parameters p = 1, p = 0, and negative p are outside the frozen range.",
+      "clause": "parameter-and-series",
+      "conclusion": "For every such p and each solution F the conclusion is the same integrality iff primality criterion.",
+      "definitions": "Integers at least two correspond to natural numbers satisfying 2 ≤ p. PowerSeries ℚ represents formal rational power series.",
+      "dependencies": "The domain uses Mathlib natural numbers, rational numbers, and formal power series. The frozen target defines its own solution predicate.",
+      "hypotheses": "The bound 2 ≤ p is imposed before the series quantifier. Each F is subsequently restricted by IsSolution p F.",
+      "nonvacuity": "At every admissible p the first conjunct of the fixed upstream result provides a normalized rational solution.",
+      "quantifiers": "The fixed-parameter wording is realized by universally binding p, then universally binding F at each admissible p.",
+      "scope_and_credit": "Hanna supplies the conjecture in OEIS COMMENTS. The explicit p ≥ 2 and rational-series scope follows TrureTuring’s fixed preregistration archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is fixed at degree zero, and the degree zero window equation remains a separate required hypothesis.",
+      "clause": "normalization",
+      "conclusion": "The criterion applies to series normalized to one. In the coefficient criterion the degree zero witness is the integer one.",
+      "definitions": "The value at zero of the formal series F is its rational constant coefficient, written constantCoeff F.",
+      "dependencies": "Normalization uses Mathlib’s PowerSeries.constantCoeff, distinct from the coefficient map on the Laurent summands.",
+      "hypotheses": "The first conjunct of IsSolution p F requires constantCoeff F = 1 in addition to the window equations.",
+      "nonvacuity": "The fixed upstream existence conjunct produces an IsSolution witness, so its witness also satisfies the constant-coefficient requirement.",
+      "quantifiers": "For every p and F under consideration, the normalization is part of the antecedent on that same F.",
+      "scope_and_credit": "Hanna’s A380681 COMMENTS explicitly says F(0) = 1. The frozen predicate preserves that requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the summand is 1. For n = −m < 0 its monomial order is p m (m − 1), so negative indices still contribute only nonnegative degrees.",
+      "clause": "bilateral-summand",
+      "conclusion": "The Lean term supplies exactly the summand on the right of the source identity. IsSolution expresses the equality with px coefficientwise.",
+      "definitions": "The monomial X and the series F embed in LaurentSeries ℚ. The summand uses integer powers with sign exponent n and both product exponents p times n.",
+      "dependencies": "Target uses HahnSeries.ofPowerSeries and Laurent integer powers. The pinned term_normalization identifies each summand with an embedded power series.",
+      "hypotheses": "The target applies the Laurent expression for p ≥ 2 and normalized F. The monomial is nonzero, and for n < 0 the monomial x^n gives the leading term of F + x^n.",
+      "nonvacuity": "The Laurent terms are defined for normalized rational solutions. Factoring negative-index terms leaves a unit with constant coefficient one.",
+      "quantifiers": "The bilateral index ranges over all integers. The Lean term has a parameter n : ℤ, including negative indices and zero.",
+      "scope_and_credit": "The sign, bilateral range, and both exponents come from Hanna. The rational formal Laurent interpretation is specified in the preregistration archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest allowed window has K = N + 1. N = 0 yields zero on the right, and all negative degrees vanish termwise for the permitted p.",
+      "clause": "coefficient-windows",
+      "conclusion": "The coefficient sum equals p exactly at degree one and zero elsewhere, giving precisely the coefficients of px.",
+      "definitions": "Finset.Icc on integer endpoints is the inclusive interval from −K through K. The Laurent coefficient at the integer image of N is the coefficient of x^N.",
+      "dependencies": "The window uses integer Finset.Icc, the Laurent coefficient map, and the rational cast of p. The fixed upstream normalization and finite_window supply the coefficientwise correspondence.",
+      "hypotheses": "Only symmetric windows with N + 1 ≤ K are required, and every such window is required for each nonnegative degree.",
+      "nonvacuity": "For each degree, K = N + 1 is available. At larger K the added summands have zero coefficient at degree N, as in the fixed finite_window lemma.",
+      "quantifiers": "For every natural degree N and every K ≥ N + 1, the equation holds. The integer bounds force K to be natural and permit Lean’s natural binder.",
+      "scope_and_credit": "Hanna states the bilateral identity. The preregistration archive specifies the symmetric truncation that makes the formal coefficient identities precise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 is included and composite p ≥ 2 are covered by the same iff. The coefficient quantification includes degree zero.",
+      "clause": "integrality-iff-prime",
+      "conclusion": "The iff proves integrality implies primality and primality implies integrality, covering both directions of Hanna’s stated criterion.",
+      "definitions": "An integral rational coefficient is one equal to the rational cast of an integer. The arithmetic predicate p.Prime is primality of the natural parameter.",
+      "dependencies": "Mathlib supplies coeff, integer-to-rational coercion, and Nat.Prime. The second conjunct of the fixed upstream result yields this entire iff.",
+      "hypotheses": "Both implications have the same outer bound p ≥ 2 and the same hypothesis IsSolution p F.",
+      "nonvacuity": "The separate existence conjunct of the fixed upstream result provides a series for every p ≥ 2, including composite parameters.",
+      "quantifiers": "For every admissible p and every solution F, each natural degree n may have its own integer witness z for that coefficient.",
+      "scope_and_credit": "Hanna proposed the criterion in OEIS A380681. TrureTuring’s pinned result for issue #18831 proves the criterion and separately proves existence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa80667b56430e25674537bddf0cd3da7729ed2ec89b3e71cddfbe5daac502cd",
+  "repository": "lean4human/L4H-20261210-114908-42D3-hanna-a380681-prime-bilateral-integrality",
+  "reviewer_operation": "site-review-8-QD9aGtctqZ6VF3jLUiCqjnpB8Eivs3Bc1nvBKSzqo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchored clauses account for the parameter and series, normalization, integer Laurent summand, coefficientwise equality in each required symmetric window, and both directions of the integrality criterion. OEIS COMMENTS supplies the conditional criterion and the TrureTuring preregistration supplies its p ≥ 2 rational formal-series interpretation. A380682–A380686 are parameter instances of the same conjecture. The upstream existence conjunct verifies nonvacuity while the frozen target is the universal criterion.",
+  "source_digest": "780daf250df566ee20cde0571d58c5678592bb5ebb218145aecc1b0f12bfb31e",
+  "target_id": "proposition"
+}
