@@ -24,6 +24,30 @@
           "value": "这个方程统一地生成有理系数。猜想刻画了哪些整数参数使所得级数的每个系数都是整数。"
         }
       },
+      "review": {
+        "boundary_cases": "p = 2 is the original displayed instance. N = 0 and K = N + 1 are included, the nonzero right-hand coefficient is at N = 1, and each Laurent summand has zero negative coefficients in scope.",
+        "correspondence": {
+          "conclusion": "For each permitted p and each F satisfying IsSolution p F, the target asserts that all coefficients are integral if and only if p is prime.",
+          "correspondence": "The frozen term realizes the two integer powers with exponent p times the signed index. IsSolution compares the finite sum with the coefficients of px. The terminal iff is exactly the source criterion on the preregistered domain.",
+          "definitions": "F is a rational formal power series. The summands are rational formal Laurent series with literal integer powers. Integrality uses an integer witness for each rational coefficient.",
+          "hypotheses": "The fixed interpretation assumes p ≥ 2 and constant coefficient one, then requires the coefficient equations at each natural N in every integer symmetric window with K ≥ N + 1.",
+          "reviewer": "site-review-8-QD9aGtctqZ6VF3jLUiCqjnpB8Eivs3Bc1nvBKSzqo",
+          "scope": "This audit covers Hanna’s criterion for p ≥ 2 in the fixed rational formal-series interpretation. The upstream existence conjunct supports nonvacuity. Uniqueness, nonpositive parameters and exact first-failure assertions have separate archive coordinates.",
+          "source_statement": "OEIS A380681 COMMENTS states the bilateral equation for a fixed integer p with F(0) = 1 and asserts that F is an integer series exactly when p is prime."
+        },
+        "dependencies": "The target imports Mathlib for power series, Laurent series, coefficient maps, Finset.Icc and primality. The proposed proof imports the pinned TrureTuring module and projects the equivalence conjunct.",
+        "domains": "p and coefficient degrees are natural numbers, p is at least two, the summation index is an integer, and coefficients of F are rational. Integers K constrained by K ≥ N + 1 correspond to the natural K in Lean.",
+        "evidence": {
+          "audit_sha256": "416b5d9528ae00f7d0375965069a71ab1b58b949bb675743493207598400ec03",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa80667b56430e25674537bddf0cd3da7729ed2ec89b3e71cddfbe5daac502cd"
+        },
+        "nonvacuity": "The fixed TrureTuring result separately asserts existence of an IsSolution witness at every p ≥ 2. Its finite_window lemma identifies the same value for every required K.",
+        "preparer": "site-publication-565a3281f0919ae56af91799e2ac2411f69c1116",
+        "reviewer": "site-review-8-QD9aGtctqZ6VF3jLUiCqjnpB8Eivs3Bc1nvBKSzqo",
+        "source_sha256": "780daf250df566ee20cde0571d58c5678592bb5ebb218145aecc1b0f12bfb31e",
+        "target_digest": "4339ce9208da92d5dc5aaae70886ea0cce9bc09c4008d41a3101d4a1615013f1"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "565a3281f0919ae56af91799e2ac2411f69c1116",
         "sha256": "780daf250df566ee20cde0571d58c5678592bb5ebb218145aecc1b0f12bfb31e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4339ce9208da92d5dc5aaae70886ea0cce9bc09c4008d41a3101d4a1615013f1"
     }
   }

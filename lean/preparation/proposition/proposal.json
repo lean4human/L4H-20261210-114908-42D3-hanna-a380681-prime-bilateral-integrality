@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p\\ge 2$ be an integer and let $F(x)\\in\\mathbb{Q}[[x]]$",
+      "id": "parameter-and-series",
+      "lean_fragment": "  ∀ p : ℕ, 2 ≤ p →\n    ∀ F : PowerSeries ℚ, HannaA380681.IsSolution p F →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfy $F(0)=1$",
+      "id": "normalization",
+      "lean_fragment": "def HannaA380681.IsSolution (p : ℕ) (F : PowerSeries ℚ) : Prop :=\n  constantCoeff F = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$px=\\sum_{n\\in\\mathbb{Z}}(-1)^n x^{pn}\\bigl(F(x)+x^n\\bigr)^{pn}.$$",
+      "id": "bilateral-summand",
+      "lean_fragment": "noncomputable def HannaA380681.term (p : ℕ) (F : PowerSeries ℚ) (n : ℤ) : LaurentSeries ℚ :=\n  let x : LaurentSeries ℚ := HahnSeries.ofPowerSeries ℤ ℚ X\n  let G : LaurentSeries ℚ := HahnSeries.ofPowerSeries ℤ ℚ F\n  (-1 : LaurentSeries ℚ) ^ n * x ^ ((p : ℤ) * n) * (G + x ^ n) ^ ((p : ℤ) * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take integer powers in the formal Laurent series field $\\mathbb{Q}((x))$. The bilateral equation is read coefficientwise. For every $N\\ge 0$ and every integer $K\\ge N+1$, require\n\n$$\\sum_{n=-K}^{K}[x^N]\\!\\left((-1)^n x^{pn}\\bigl(F(x)+x^n\\bigr)^{pn}\\right)=\\begin{cases}p & N=1,\\\\0 & N\\ne 1.\\end{cases}$$",
+      "id": "coefficient-windows",
+      "lean_fragment": "    ∀ N K : ℕ, N + 1 ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (HannaA380681.term p F j).coeff (N : ℤ)) =\n        if N = 1 then (p : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $F(x)$ has integer coefficients if and only if $p$ is prime.",
+      "id": "integrality-iff-prime",
+      "lean_fragment": "      (∀ n : ℕ, ∃ z : ℤ, coeff n F = (z : ℚ)) ↔ p.Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-565a3281f0919ae56af91799e2ac2411f69c1116",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target specifies the preregistered range p ≥ 2, the rational series and coefficientwise windows, and both directions of the integrality criterion for every normalized solution.",
+      "credit": "Paul D. Hanna proposed the criterion in OEIS A380681, COMMENTS. Its AUTHOR line dates the entry to 30 January 2025. TrureTuring’s fixed result for issue #18831 proves the criterion and existence on the preregistered range.",
+      "motivation": "Hanna’s bilateral generating-function equation defines a family of normalized formal series. The conjecture connects integrality of their coefficients to the arithmetic of the parameter.",
+      "statement": "Let $p\\ge 2$ be an integer and let $F(x)\\in\\mathbb{Q}[[x]]$ satisfy $F(0)=1$ and\n\n$$px=\\sum_{n\\in\\mathbb{Z}}(-1)^n x^{pn}\\bigl(F(x)+x^n\\bigr)^{pn}.$$\n\nProve that $F(x)$ has integer coefficients if and only if $p$ is prime.",
+      "title": "Hanna’s Prime Bilateral Integrality Conjecture (OEIS A380681)"
+    },
+    "zh": {
+      "contribution": "冻结目标采用预登记范围 p ≥ 2 与有理形式幂级数，用有限对称窗口定义逐系数方程，并保留对每个归一化解的整系数判据的两个方向。",
+      "credit": "Paul D. Hanna 在 OEIS A380681 的 COMMENTS 栏提出该判据，AUTHOR 栏的条目日期为 2025 年 1 月 30 日。TrureTuring 在议题 #18831 的固定声明证明该范围内的判据，并另外给出存在性。",
+      "motivation": "Hanna 的双边生成函数方程给出一族归一化的形式幂级数。猜想把所得系数的整数性与参数的素性联系起来。",
+      "statement": "设 $p\\ge 2$ 为整数，$F(x)\\in\\mathbb{Q}[[x]]$ 满足 $F(0)=1$，并且\n\n$$px=\\sum_{n\\in\\mathbb{Z}}(-1)^n x^{pn}\\bigl(F(x)+x^n\\bigr)^{pn}.$$\n\n证明 $F(x)$ 的系数全为整数当且仅当 $p$ 是素数。",
+      "title": "Hanna 的双边生成函数整系数猜想（OEIS A380681）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114908-42D3-hanna-a380681-prime-bilateral-integrality",
+  "review_scope": {
+    "boundary_cases": "p = 2 is the original displayed instance. N = 0 and K = N + 1 are included, the nonzero right-hand coefficient is at N = 1, and each Laurent summand has zero negative coefficients in scope.",
+    "correspondence": {
+      "conclusion": "For each permitted p and each F satisfying IsSolution p F, the target asserts that all coefficients are integral if and only if p is prime.",
+      "correspondence": "The frozen term realizes the two integer powers with exponent p times the signed index. IsSolution compares the finite sum with the coefficients of px. The terminal iff is exactly the source criterion on the preregistered domain.",
+      "definitions": "F is a rational formal power series. The summands are rational formal Laurent series with literal integer powers. Integrality uses an integer witness for each rational coefficient.",
+      "hypotheses": "The fixed interpretation assumes p ≥ 2 and constant coefficient one, then requires the coefficient equations at each natural N in every integer symmetric window with K ≥ N + 1.",
+      "reviewer": "site-review-8-QD9aGtctqZ6VF3jLUiCqjnpB8Eivs3Bc1nvBKSzqo",
+      "scope": "This audit covers Hanna’s criterion for p ≥ 2 in the fixed rational formal-series interpretation. The upstream existence conjunct supports nonvacuity. Uniqueness, nonpositive parameters and exact first-failure assertions have separate archive coordinates.",
+      "source_statement": "OEIS A380681 COMMENTS states the bilateral equation for a fixed integer p with F(0) = 1 and asserts that F is an integer series exactly when p is prime."
+    },
+    "dependencies": "The target imports Mathlib for power series, Laurent series, coefficient maps, Finset.Icc and primality. The proposed proof imports the pinned TrureTuring module and projects the equivalence conjunct.",
+    "domains": "p and coefficient degrees are natural numbers, p is at least two, the summation index is an integer, and coefficients of F are rational. Integers K constrained by K ≥ N + 1 correspond to the natural K in Lean.",
+    "nonvacuity": "The fixed TrureTuring result separately asserts existence of an IsSolution witness at every p ≥ 2. Its finite_window lemma identifies the same value for every required K.",
+    "preparer": "site-publication-565a3281f0919ae56af91799e2ac2411f69c1116",
+    "reviewer": "site-review-8-QD9aGtctqZ6VF3jLUiCqjnpB8Eivs3Bc1nvBKSzqo",
+    "source_sha256": "780daf250df566ee20cde0571d58c5678592bb5ebb218145aecc1b0f12bfb31e",
+    "target_digest": "4339ce9208da92d5dc5aaae70886ea0cce9bc09c4008d41a3101d4a1615013f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A380681, COMMENTS, the paragraph beginning “Conjecture: if F(x) satisfies p*x”. The AUTHOR field credits Paul D. Hanna and dates the entry 30 January 2025.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring resolved the conjecture for natural p ≥ 2 in issue #18831. The fixed Lean theorem proves the equivalence for every normalized rational solution and also proves existence for each such parameter.",
+    "revision": "565a3281f0919ae56af91799e2ac2411f69c1116",
+    "sha256": "780daf250df566ee20cde0571d58c5678592bb5ebb218145aecc1b0f12bfb31e"
+  },
+  "source_digest": "780daf250df566ee20cde0571d58c5678592bb5ebb218145aecc1b0f12bfb31e",
+  "sources": {
+    "README.md": {
+      "sha256": "780daf250df566ee20cde0571d58c5678592bb5ebb218145aecc1b0f12bfb31e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The bilateral summand, with integer powers in the rational Laurent series field. -/\nnoncomputable def HannaA380681.term (p : ℕ) (F : PowerSeries ℚ) (n : ℤ) : LaurentSeries ℚ :=\n  let x : LaurentSeries ℚ := HahnSeries.ofPowerSeries ℤ ℚ X\n  let G : LaurentSeries ℚ := HahnSeries.ofPowerSeries ℤ ℚ F\n  (-1 : LaurentSeries ℚ) ^ n * x ^ ((p : ℤ) * n) * (G + x ^ n) ^ ((p : ℤ) * n)\n\n/-- Normalization and the coefficient equations in all sufficiently large symmetric windows. -/\ndef HannaA380681.IsSolution (p : ℕ) (F : PowerSeries ℚ) : Prop :=\n  constantCoeff F = 1 ∧\n    ∀ N K : ℕ, N + 1 ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (HannaA380681.term p F j).coeff (N : ℤ)) =\n        if N = 1 then (p : ℚ) else 0\n\n/-- Hanna's OEIS A380681 conjecture for natural parameters at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, 2 ≤ p →\n    ∀ F : PowerSeries ℚ, HannaA380681.IsSolution p F →\n      (∀ n : ℕ, ∃ z : ℤ, coeff n F = (z : ℚ)) ↔ p.Prime\n",
+    "state": "preparing",
+    "target_digest": "4339ce9208da92d5dc5aaae70886ea0cce9bc09c4008d41a3101d4a1615013f1"
+  },
+  "target_id": "proposition"
+}
